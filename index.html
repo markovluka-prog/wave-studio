@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>Wave Studio</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=82d1066b79">
+</head>
+<body>
+<div class="bg-blobs" aria-hidden="true"><span class="blob blob-a"></span><span class="blob blob-b"></span><span class="blob blob-c"></span></div>
+
+<header class="topbar">
+  <div class="brand"><span class="dot" aria-hidden="true"></span>Wave Studio</div>
+  <span class="spacer"></span>
+  <button id="webBtn" class="ghost-btn" hidden>Браузер</button>
+  <button id="finnBtn" class="ghost-btn" hidden>Финн</button>
+  <button id="passBtn" class="ghost-btn" hidden>Новый Mac</button>
+  <button id="keyBtn" class="ghost-btn">Войти</button>
+</header>
+
+<div id="filters" class="filters" hidden>
+  <input id="search" type="search" placeholder="Найти проект или тег" autocomplete="off" aria-label="Найти проект или тег">
+  <div id="sections" class="chips" role="group" aria-label="Раздел"></div>
+  <div id="statuses" class="chips" role="group" aria-label="Статус"></div>
+  <button id="hiddenChip" class="chip" type="button" hidden></button>
+</div>
+<main id="grid" class="grid"></main>
+
+<section id="lock" class="lock" aria-label="Вход" hidden>
+  <div id="orb" class="orb" aria-hidden="true"><i></i><i></i><i></i></div>
+  <video id="camera" playsinline muted hidden></video>
+  <h1>Wave Studio</h1>
+  <p id="lockNote" class="note">Всё здесь зашифровано.</p>
+  <form id="gateForm" hidden>
+    <input id="gatePin" type="password" inputmode="numeric" maxlength="4" placeholder="Код из четырёх цифр" autocomplete="off" aria-label="Код из четырёх цифр">
+    <input id="gateAgain" type="password" inputmode="numeric" maxlength="4" placeholder="Код ещё раз" autocomplete="off" aria-label="Код ещё раз">
+    <div class="voice" id="phraseRow" hidden><input id="gatePhrase" type="password" placeholder="Фраза — в последний раз" autocomplete="off" autocapitalize="off" aria-label="Фраза в последний раз"></div>
+    <button id="gateGo" class="solid-btn">Войти</button>
+  </form>
+  <p id="gateMsg" class="note" role="status"></p>
+  <button id="outBtn" class="ghost-btn" type="button" hidden>Забыть этот браузер</button>
+  <button id="guestBtn" class="ghost-btn" type="button">У меня гостевой ключ</button>
+  <form id="keyForm" hidden>
+    <input id="keyInput" type="password" placeholder="WAVE-XXXXX-XXXXX-…" autocomplete="current-password" autocapitalize="characters" spellcheck="false" aria-label="Гостевой ключ">
+    <button class="solid-btn">Открыть</button>
+  </form>
+  <p id="keyError" class="error" role="alert"></p>
+  <button id="lockClose" class="ghost-btn" hidden>Назад</button>
+</section>
+
+<section id="finn" class="panel" aria-label="Финн" hidden>
+  <header class="topbar">
+    <div class="brand"><span class="mini-orb" aria-hidden="true"></span>Финн</div>
+    <span id="macState" class="badge"></span>
+    <span class="spacer"></span>
+    <button id="previewBtn" class="ghost-btn" type="button" hidden>Результат</button>
+    <button id="voiceBtn" class="ghost-btn">🎤 Голос</button>
+    <button id="finnClose" class="ghost-btn">Закрыть</button>
+  </header>
+  <nav id="tabs" class="tabs" aria-label="Разговоры"></nav>
+  <div id="log" class="log" role="log"></div>
+  <button id="voiceBar" class="voicebar" type="button" hidden><span class="mini-orb" aria-hidden="true"></span><span id="voiceState" role="status"></span></button>
+  <form id="send" class="sendbar">
+    <input id="pin" hidden type="password" inputmode="numeric" maxlength="4" placeholder="Код" autocomplete="off" aria-label="Код из четырёх цифр">
+    <div class="sendrow">
+      <textarea id="text" rows="1" placeholder="Напиши Финну" aria-label="Сообщение"></textarea>
+      <button class="solid-btn">Отправить</button>
+    </div>
+    <p id="sendError" class="error" role="alert"></p>
+  </form>
+</section>
+
+<section id="preview" class="preview" aria-label="Результат" hidden>
+  <header class="preview-head">
+    <button id="previewPrev" class="ghost-btn" type="button" aria-label="Предыдущее">‹</button>
+    <button id="previewNext" class="ghost-btn" type="button" aria-label="Следующее">›</button>
+    <b id="previewTitle"></b>
+    <button id="previewMode" class="ghost-btn" type="button">Код</button>
+    <button id="previewCopy" class="ghost-btn" type="button">Копировать</button>
+    <button id="previewWord" class="ghost-btn" type="button">Word</button>
+    <button id="previewPdf" class="ghost-btn" type="button">PDF</button>
+    <button id="previewClose" class="ghost-btn" type="button" aria-label="Закрыть результат">×</button>
+  </header>
+  <div id="previewBody" class="preview-body"></div>
+</section>
+
+<section id="voiceScreen" class="voice-screen" data-phase="off" aria-label="Голосовой чат" hidden>
+  <button id="voiceOrb" class="voice-orb" type="button" aria-label="Перебить">
+    <span class="ring"></span><span class="ring"></span><span class="ring"></span>
+    <span class="ball"><i></i><i></i><i></i></span>
+  </button>
+  <p id="voiceBig" class="voice-state" role="status"></p>
+  <div class="voice-buttons">
+    <button id="voiceHide" class="ghost-btn" type="button">Показать чат</button>
+    <button id="voiceEnd" class="ghost-btn" type="button">Выключить голос</button>
+  </div>
+</section>
+
+<section id="detail" class="panel" aria-label="Проект" hidden>
+  <header class="topbar">
+    <div class="brand"><span class="dot" aria-hidden="true"></span><span id="detailName"></span></div>
+    <span class="spacer"></span>
+    <input id="detailPin" hidden class="pin" type="password" inputmode="numeric" maxlength="4" placeholder="Код" autocomplete="off" aria-label="Код из четырёх цифр">
+    <button id="detailClose" class="ghost-btn">Закрыть</button>
+  </header>
+  <div id="detailBody" class="detail"></div>
+  <p id="detailMsg" class="hint detailmsg" role="status"></p>
+</section>
+
+<section id="doc" class="panel doc" aria-label="Документ" hidden>
+  <header class="topbar">
+    <div class="brand"><span class="dot" aria-hidden="true"></span><span id="docName"></span></div>
+    <span class="spacer"></span>
+    <button id="docClose" class="ghost-btn">Закрыть</button>
+  </header>
+  <article id="docBody" class="docbody"></article>
+</section>
+
+<section id="web" class="panel" aria-label="Браузер на Mac" hidden>
+  <header class="webbar">
+    <button id="webback" class="ghost-btn" aria-label="Назад">←</button>
+    <button id="webforward" class="ghost-btn" aria-label="Вперёд">→</button>
+    <button id="webreload" class="ghost-btn" aria-label="Обновить">⟳</button>
+    <form id="webBar"><input id="webUrl" placeholder="Адрес или запрос" autocapitalize="off" spellcheck="false" aria-label="Адрес или запрос"></form>
+    <button id="websnap" class="ghost-btn" aria-label="Обновить снимок страницы">Снимок</button>
+    <button id="webClose" class="ghost-btn">Закрыть</button>
+  </header>
+  <p id="webNote" class="hint" role="status"></p>
+  <form id="webStart" class="webstart">
+    <input id="webPin" hidden class="pin" type="password" inputmode="numeric" maxlength="4" placeholder="Код" autocomplete="off" aria-label="Код из четырёх цифр">
+    <button class="solid-btn">Открыть браузер</button>
+  </form>
+  <div id="webScreen" class="webscreen"></div>
+  <form id="webType" class="webtype" hidden><input id="webKeys" placeholder="Напечатать на странице и нажать Enter" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Напечатать на странице"></form>
+</section>
+
+<dialog id="pass">
+  <h2>Финн на новый Mac</h2>
+  <p>Приготовлю код и файл с секретом.</p>
+  <p id="files" hidden><a id="fileCode" download="finn.bundle">finn.bundle (код)</a> · <a id="filePrivate" download="private.json">private.json (секрет, никому не давать)</a></p>
+  <p id="passMsg" role="status"></p>
+  <div class="row"><button id="passGo" type="button" class="solid-btn">Приготовить файлы</button><button type="button" id="passClose" class="ghost-btn">Закрыть</button></div>
+</dialog>
+
+<div id="player"><button id="exit" class="ghost-btn">← Wave Studio</button><iframe id="frame" allow="fullscreen" title="Игра"></iframe></div>
+
+<script src="supabase.js"></script>
+<script src="app.js?v=82d1066b79"></script>
+</body>
+</html>

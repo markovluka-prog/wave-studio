@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="118 53 364 364">
+  <defs><clipPath id="c"><circle cx="300" cy="235" r="175"/></clipPath></defs>
+  <circle cx="300" cy="235" r="175" fill="#8fd6ff"/>
+  <g clip-path="url(#c)" stroke="#16213a" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
+    <!-- облако -->
+    <path transform="translate(2 34)" d="M170 130H235C255 130 255 103 232 104C228 80 192 78 186 102C160 96 148 130 170 130Z" fill="#ffffff" stroke="none"/>
+    <!-- волна -->
+    <path d="M100 345C165 325 160 205 215 150C275 88 395 88 435 165C458 210 445 255 408 266C420 234 402 210 372 210C332 212 312 250 325 290C345 338 420 345 500 318V440H100Z" fill="#3b9dff"/>
+    <path d="M140 395C200 345 200 250 245 200C278 164 325 150 368 165C312 182 282 225 290 282C302 345 370 368 500 335V440H140Z" fill="#2f5ce0" stroke="none"/>
+    <!-- блик -->
+    <path d="M200 232C222 175 265 140 322 128" fill="none" stroke="#8fd6ff" stroke-width="14"/>
+    <!-- пена на гребне -->
+    <path d="M250 120C265 94 302 86 324 101C342 82 385 86 396 111C423 106 448 130 440 157C464 170 466 208 444 221C454 246 436 270 408 266C418 244 414 226 398 217C403 198 388 182 370 185C364 166 340 158 322 167C308 142 282 128 250 120Z" fill="#ffffff"/>
+    <!-- передняя вода -->
+    <path d="M95 350Q130 320 170 350T250 350T330 350T410 350T490 350T570 350V440H95Z" fill="#2f5ce0"/>
+    <path d="M55 387Q95 360 135 387T215 387T295 387T375 387T455 387T535 387V440H55Z" fill="#1b358f"/>
+    <!-- брызги -->
+    <circle cx="446" cy="285" r="11" fill="#ffffff" stroke-width="7"/>
+    <circle cx="420" cy="305" r="7" fill="#ffffff" stroke-width="6"/>
+  </g>
+  <circle cx="300" cy="235" r="175" fill="none" stroke="#16213a" stroke-width="13"/>
+</svg>
